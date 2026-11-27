@@ -35,6 +35,7 @@ p{margin:0}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 24px;font:700 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,background .2s,color .2s;text-align:center}
 .btn-neon{background:var(--neon);color:var(--on-neon);box-shadow:0 10px 30px rgba(233,255,123,.18)}
+.btn-ok{background:transparent;color:var(--neon);border:1.5px solid var(--neon);cursor:default;box-shadow:none}
 .btn-neon:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(233,255,123,.28)}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.26)}
 .btn-ghost:hover{border-color:var(--neon);color:var(--neon)}
@@ -655,6 +656,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     document.querySelectorAll('a.wa').forEach(function(a){
       a.href='https://wa.me/'+w+'?text='+encodeURIComponent(msg);
     });
+    /* ?confirmado=1 (enlace del "gracias por confirmar", JP 27 nov 2026): quien ya confirmó no ve botones
+       de confirmar; en su lugar, un aviso de que la cita ya está confirmada. */
+    if(q.get('confirmado')==='1'){
+      document.querySelectorAll('a.wa').forEach(function(a){
+        var s=document.createElement('span');
+        s.className='btn btn-ok';s.setAttribute('role','status');
+        s.textContent='✅ Tu cita ya está confirmada';
+        a.parentNode.replaceChild(s,a);
+      });
+      var f=document.querySelector('.final');
+      if(f){
+        var h=f.querySelector('h2');if(h)h.textContent='Tu llamada ya está confirmada.';
+        var n=f.querySelector('.note');if(n)n.textContent='No tienes que volver a confirmar. Nos vemos en la llamada.';
+      }
+    }
   })();
 
   /* ---------- YouTube ---------- */
