@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social Media Sales · 30X</title>
-<meta name="description" content="Vender en redes ya no es opcional. Instagram & TikTok for Business y LinkedIn Sales 2.0: los programas de 30X para convertir tu presencia en redes en un canal de ventas.">
+<meta name="description" content="Vender en redes ya no es opcional. Instagram & TikTok for Business, LinkedIn Sales 2.0 y Paid Media y Aceleración Comercial: los programas de 30X para convertir tu presencia en redes en un canal de ventas.">
 <meta property="og:title" content="Vender en redes ya no es opcional · 30X">
-<meta property="og:description" content="Instagram & TikTok for Business y LinkedIn Sales 2.0. Elige tu programa y prepárate para tu llamada.">
+<meta property="og:description" content="Instagram & TikTok for Business, LinkedIn Sales 2.0 y Paid Media y Aceleración Comercial. Elige tu programa y prepárate para tu llamada.">
 <meta property="og:image" content="https://30x.com/og-home.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
   --bg:#070707;--raised:#0f0f0f;--card:#141414;--card-2:#1b1b1b;
   --ink:#f4f4f2;--soft:#a9a79e;--dim:#7d7b73;--line:rgba(255,255,255,.11);
   --neon:#E9FF7B;--on-neon:#000;
-  --ig:#ff5ea8;--ig-2:#ffb35c;--li:#4ea8ff;
+  --ig:#ff5ea8;--ig-2:#ffb35c;--li:#4ea8ff;--pm:#9a86ff;--pm-2:#5fe0ff;
   --radius:18px;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
@@ -53,9 +53,11 @@ p{margin:0}
 .route a:hover{color:var(--ink)}
 .route a.on[data-r="ig"]{background:linear-gradient(90deg,var(--ig),var(--ig-2));color:#000}
 .route a.on[data-r="li"]{background:var(--li);color:#000}
+.route a.on[data-r="pm"]{background:linear-gradient(90deg,var(--pm),var(--pm-2));color:#000}
 @media(max-width:980px){.brand .n .x{display:none}}
 @media(max-width:760px){.brand{gap:9px}.brand .n{padding-left:9px;font-size:9.5px;letter-spacing:.1em;white-space:normal;line-height:1.25;max-width:84px}.route a{padding:7px 10px;font-size:12px}}
 @media(max-width:400px){.route a .long{display:none}}
+@media(max-width:560px){.brand .n{display:none}.route a{padding:7px 9px}}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:clamp(56px,10vw,120px) 0 clamp(48px,7vw,80px)}
@@ -89,6 +91,17 @@ p{margin:0}
 .choose .q{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:860px){.paths{grid-template-columns:1fr}}
+/* Paid Media = acelerador (cross-selling, JP 10 dic 2026): tarjeta ancha debajo de las dos de redes */
+.plus{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:4px 0 -4px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
+.plus::before,.plus::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(154,134,255,.45),transparent)}
+.path.pm{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;gap:14px 40px;align-items:start}
+.path.pm .pm-l,.path.pm .pm-r{display:flex;flex-direction:column;gap:16px;min-width:0}
+.path.pm .pm-r{height:100%}
+@media(max-width:860px){.path.pm{grid-template-columns:1fr}}
+.path.pm::before{background:radial-gradient(80% 70% at 100% 0%,rgba(154,134,255,.22),transparent 65%)}
+.path.pm:hover{border-color:rgba(154,134,255,.6)}
+.path.pm .tag{color:var(--pm)}
+.path.pm .go .arrow{background:linear-gradient(135deg,var(--pm),var(--pm-2));color:#000}
 .path{position:relative;display:flex;flex-direction:column;gap:18px;padding:clamp(22px,3vw,34px);border-radius:24px;border:1px solid var(--line);background:var(--raised);text-decoration:none;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0}
 .path::before{content:"";position:absolute;inset:0;opacity:.0;transition:opacity .3s;pointer-events:none}
 .path.ig::before{background:radial-gradient(80% 70% at 100% 0%,rgba(255,94,168,.22),transparent 65%)}
@@ -118,6 +131,7 @@ p{margin:0}
 .prog{position:relative;padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
 .prog.ig{--acc:var(--ig);--acc-2:var(--ig-2);background:radial-gradient(60% 40% at 100% 0%,rgba(255,94,168,.08),transparent 70%),var(--bg)}
 .prog.li{--acc:var(--li);--acc-2:#8fd0ff;background:radial-gradient(60% 40% at 0% 0%,rgba(78,168,255,.09),transparent 70%),var(--bg)}
+.prog.pm{--acc:var(--pm);--acc-2:var(--pm-2);background:radial-gradient(60% 40% at 100% 0%,rgba(154,134,255,.09),transparent 70%),var(--bg)}
 .prog .kick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
 .prog .kick .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#000;letter-spacing:0}
 .prog h2{font-size:clamp(34px,5.6vw,68px);font-weight:900;line-height:1;letter-spacing:-.04em;margin-top:18px;max-width:17ch}
@@ -231,6 +245,77 @@ p{margin:0}
 .close-q{margin-top:clamp(48px,6vw,72px);font-size:clamp(24px,3.4vw,40px);font-weight:900;line-height:1.1;letter-spacing:-.03em;max-width:30ch}
 .close-q span{color:var(--acc)}
 
+/* Puente a Paid Media dentro de IG y LinkedIn (cross-selling, JP 10 dic 2026) */
+.bridge{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:center;padding:clamp(22px,3vw,32px);border-radius:22px;border:1px dashed rgba(154,134,255,.55);background:radial-gradient(80% 120% at 100% 0%,rgba(154,134,255,.14),transparent 65%),var(--raised)}
+@media(max-width:760px){.bridge{grid-template-columns:1fr}}
+.bridge .k{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
+.bridge h4{margin-top:8px;font-size:clamp(22px,2.8vw,30px);font-weight:900;line-height:1.1}
+.bridge h4 span{background:linear-gradient(90deg,var(--pm),var(--pm-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bridge p{margin-top:10px;color:#d6d4cb;font-size:15.5px;max-width:64ch}
+.bridge .btn{background:linear-gradient(90deg,var(--pm),var(--pm-2));color:#000;white-space:nowrap}
+.bridge .btn:hover{transform:translateY(-2px)}
+/* Orgánico construye · Pauta acelera */
+.combo{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+@media(max-width:860px){.combo{grid-template-columns:1fr}.combo .op{transform:rotate(90deg)}}
+.combo .side-c{padding:clamp(20px,3vw,30px);border-radius:20px;border:1px solid var(--line);background:var(--raised)}
+.combo .side-c.acc-c{border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 14%,#111),#0c0c0c 70%)}
+.combo .lbl{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.combo .acc-c .lbl{color:var(--acc)}
+.combo h4{margin-top:8px;font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.1}
+.combo ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.combo li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;color:#e4e2da}
+.combo li::before{content:"✔";color:var(--soft);font-weight:900}
+.combo .acc-c li::before{color:var(--acc)}
+.combo .op{display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--acc)}
+.combo-note{margin-top:14px;font-size:14px;color:var(--dim)}
+
+/* Paid Media */
+.qcard{position:relative;padding:clamp(24px,3.4vw,40px);border-radius:24px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 18%,#111),#0c0c0c 65%);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.qcard .lbl{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.qcard .qq{margin-top:16px;font-size:clamp(26px,3.3vw,40px);font-weight:900;line-height:1.08;letter-spacing:-.03em}
+.qcard .qa{margin-top:16px;font-size:16.5px;color:#d6d4cb}
+.qcard .qa b{color:var(--ink)}
+.pain-grid.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.pain-grid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pain-grid.six{grid-template-columns:1fr}}
+.pain .mod{margin-top:12px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--acc)}
+.where{margin-top:clamp(48px,6vw,72px)}
+.w-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.w-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.w-grid{grid-template-columns:1fr}}
+.w-cell{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--raised)}
+.w-cell .n{font-size:13px;font-weight:900;color:var(--acc)}
+.w-cell h4{margin-top:8px;font-size:19px;font-weight:800}
+.w-cell p{margin-top:8px;font-size:14.5px;color:var(--soft)}
+.chip.acc{border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--ink);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.audit{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(20px,4vw,48px);padding:clamp(24px,3.4vw,44px);border-radius:24px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),var(--raised)}
+@media(max-width:900px){.audit{grid-template-columns:1fr}}
+.audit h3{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.audit h3 span{color:var(--acc)}
+.audit .why{margin-top:14px;color:#cfcdc4;font-size:16.5px}
+.audit ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:a}
+.audit li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:15.5px;color:#e4e2da}
+.audit li::before{content:"0" counter(a);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);font-size:12px;font-weight:900}
+.audit li b{display:block;color:var(--ink)}
+.m-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.m-grid.three{grid-template-columns:1fr}}
+.m-grid.three .mentor .ph{aspect-ratio:4/3}
+.prog.pm .mentor .ph img{filter:grayscale(1)}
+.fit{margin-top:clamp(64px,8vw,104px)}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.fit-grid{grid-template-columns:1fr}}
+.fit-col{padding:clamp(20px,3vw,30px);border-radius:20px;border:1px solid var(--line);background:var(--raised)}
+.fit-col .lbl{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.fit-col.yes .lbl{color:var(--acc)}
+.fit-col.no .lbl{color:var(--dim)}
+.fit-col ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.fit-col li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15.5px;color:#e4e2da}
+.fit-col.yes li::before{content:"✔";color:var(--acc);font-weight:900}
+.fit-col.no li::before{content:"✕";color:var(--dim);font-weight:900}
+.fit-col.no li{color:var(--soft)}
+.price .alt{width:100%;margin-top:0}
+.price .btn+.btn{margin-top:10px}
+
 /* LOGOS */
 .logos{padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line);overflow:hidden}
 .logos p{text-align:center;color:var(--soft);font-size:15px;margin-bottom:28px}
@@ -270,6 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="route" role="navigation" aria-label="Programas">
       <a href="#instagram-tiktok" data-r="ig">Instagram <span class="long">&amp; TikTok</span></a>
       <a href="#linkedin" data-r="li">LinkedIn</a>
+      <a href="#paidmedia" data-r="pm">Paid Media</a>
     </div>
   </div>
 </nav>
@@ -292,8 +378,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <a class="btn btn-ghost" href="#mentores-ig">Conoce a los mentores</a>
     </div>
     <div class="stats">
-      <div><strong>2</strong><span>programas · una vertical</span></div>
-      <div><strong>7</strong><span>mentores que lo hacen todos los días</span></div>
+      <div><strong>3</strong><span>programas · una vertical</span></div>
+      <div><strong>8</strong><span>mentores que lo hacen todos los días</span></div>
       <div><strong data-count="3100" data-prefix="+">+3.100</strong><span>alumnos ejecutivos en 30X</span></div>
       <div><strong>100%</strong><span>en vivo, online y grabado</span></div>
     </div>
@@ -331,6 +417,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <p class="who">Si vendes <b>tickets altos a empresas</b> y cierras negocios B2B que se construyen con confianza y en ciclos largos. Consultoría, servicios profesionales, tecnología, industria.</p>
         <div class="chips"><span class="chip">Autoridad</span><span class="chip">Posicionamiento</span><span class="chip">Salir a cazar</span></div>
         <span class="go">LinkedIn es para mí <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+      </a>
+      <p class="plus reveal">+ El acelerador</p>
+      <a class="path pm reveal" href="#paidmedia" data-pick="pm">
+        <div class="pm-l">
+          <div class="icons" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#9a86ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.2C4.2 7.2 2.6 9.9 2.6 12.6c0 2.2 1.1 3.6 2.9 3.6 1.9 0 3.2-1.7 5-4.8l1.3-2.2c1.5-2.4 2.7-2 3.9-2 2.6 0 4.5 2.6 4.5 5.6 0 2.1-1 3.4-2.7 3.4-1.8 0-2.9-1.5-4.8-4.6l-1.6-2.6C9.8 7.1 8.3 7.2 6.6 7.2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5fe0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg>
+          </div>
+          <span class="tag">Multiplica lo que ya construiste en redes</span>
+          <h3>Paid Media y Aceleración Comercial</h3>
+        </div>
+        <div class="pm-r">
+          <p class="who">Ya construiste la atención con <b>Instagram &amp; TikTok</b> o las relaciones con <b>LinkedIn</b>. Paid Media la multiplica con pauta en Meta (Facebook e Instagram), sabiendo cuánto puedes invertir y seguir siendo rentable. Funciona solo o junto a tu programa de redes.</p>
+          <div class="chips"><span class="chip">Tus números</span><span class="chip">Tu oferta y funnel</span><span class="chip">Campañas auditadas</span></div>
+          <span class="go">Quiero acelerar con Paid Media <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
+        </div>
       </a>
     </div>
   </div>
@@ -422,6 +524,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     </div>
 
     <p class="close-q reveal">Deja de estar en redes. <span>Construye la máquina que convierte la atención en clientes,</span> con quienes ya lo hacen todos los días.</p>
+
+    <div class="bridge reveal">
+      <div>
+        <span class="k">¿Y después?</span>
+        <h4>Acelera con <span>Paid Media.</span></h4>
+        <p>Primero construyes la atención; después la multiplicas con pauta en Meta. Tus mejores videos orgánicos se vuelven la base de tus anuncios, el remarketing le vuelve a hablar a quien ya te vio y los anuncios a WhatsApp llevan más conversaciones a tu chat.</p>
+      </div>
+      <a class="btn" href="#paidmedia">Conoce Paid Media ↓</a>
+    </div>
   </div>
 </section>
 
@@ -510,6 +621,181 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     </div>
 
     <p class="close-q reveal">Deja de prospectar como en 2014. <span>Construye la máquina B2B que agenda por ti,</span> de la mano de quienes ya la construyeron.</p>
+
+    <div class="bridge reveal">
+      <div>
+        <span class="k">¿Y después?</span>
+        <h4>Acelera con <span>Paid Media.</span></h4>
+        <p>Tu autoridad en LinkedIn construye las relaciones; la pauta en Meta lleva tu mensaje a más empresas. Formularios con preguntas que califican a quien llega y públicos similares a tus mejores clientes B2B, para que lleguen más prospectos calificados a tu agenda.</p>
+      </div>
+      <a class="btn" href="#paidmedia">Conoce Paid Media ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAID MEDIA (10 dic 2026; fuente: Conocimiento/Programas/Paid-Media/Ficha oficial Paid Media.md) ============ -->
+<section class="prog pm" id="paidmedia" aria-label="Paid Media y Aceleración Comercial">
+  <div class="wrap">
+    <div class="top">
+      <div class="reveal">
+        <span class="kick"><span class="num">+</span>Paid Media · El acelerador</span>
+        <h2>Lo orgánico construye. <span class="acc">La pauta lo acelera.</span></h2>
+        <p class="intro">Ya construiste la atención con Instagram &amp; TikTok o las relaciones con LinkedIn. Paid Media la multiplica con pauta en Meta: el contenido que ya funciona alimenta tus anuncios, y la pauta lleva más gente a tu perfil, a tu DM o a tu llamada. <b>Funciona solo o junto a tu programa de redes.</b></p>
+        <p class="intro">Cinco semanas en vivo que arrancan por tus números y tu oferta, y terminan con tus campañas de Facebook e Instagram construidas paso a paso y auditadas por el equipo antes de invertir un solo dólar.</p>
+        <div class="meta">
+          <span class="chip">5 semanas</span><span class="chip">Inicia 26 ene 2027</span><span class="chip">10 clases en vivo</span><span class="chip">2 Implementation Days</span><span class="chip">Solo Meta Ads: Facebook e Instagram</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="qcard">
+          <span class="lbl">La pregunta de todo dueño de negocio</span>
+          <p class="qq">¿Cuánto puedo invertir en anuncios y seguir siendo rentable?</p>
+          <p class="qa">Este programa la responde con <b>tus números reales</b>: de tu CAC máximo a tu presupuesto ideal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="combo" aria-label="Orgánico construye, pauta acelera">
+      <div class="side-c reveal">
+        <span class="lbl">Orgánico construye · Instagram &amp; TikTok o LinkedIn</span>
+        <h4>Lo que pones con tus redes</h4>
+        <ul>
+          <li>La atención y la confianza de las personas correctas.</li>
+          <li>Contenidos que ya probaron que conectan con tu cliente.</li>
+          <li>Autoridad y relaciones con quien decide.</li>
+        </ul>
+      </div>
+      <div class="op" aria-hidden="true">+</div>
+      <div class="side-c acc-c reveal">
+        <span class="lbl">Pauta acelera · Paid Media</span>
+        <h4>Lo que pone la pauta en Meta</h4>
+        <ul>
+          <li>Tus mejores contenidos frente a mucha más gente.</li>
+          <li>Remarketing a quien ya te vio y no ha comprado.</li>
+          <li>Más gente a tu perfil, a tu DM, a tu WhatsApp o a tu llamada, con números claros de cuánto invertir.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="combo-note reveal">¿Aún no tomas un programa de redes? Paid Media también funciona solo: arranca por tus números, tu oferta y tu funnel.</p>
+
+    <div class="pains">
+      <div class="sec-h reveal">
+        <h3>La pauta no debería ser una apuesta.</h3>
+        <p>¿Cuál de estas frases es tuya? Cada una tiene un módulo que la resuelve.</p>
+      </div>
+      <div class="pain-grid static six">
+        <div class="pain reveal"><h4>“Invierto en anuncios y no sé si realmente me conviene.”</h4><p class="mod">→ Módulo 1 · Los números</p></div>
+        <div class="pain reveal"><h4>“Mis anuncios llaman la atención, pero mi oferta no convence.”</h4><p class="mod">→ Módulo 2 · La oferta</p></div>
+        <div class="pain reveal"><h4>“Me llegan leads, pero no compran.”</h4><p class="mod">→ Módulo 3 · Funnels</p></div>
+        <div class="pain reveal"><h4>“Me llegan prospectos que no son mi cliente ideal.”</h4><p class="mod">→ Módulo 6 · Clientes de calidad</p></div>
+        <div class="pain reveal"><h4>“Cambio las campañas cada semana y nada mejora.”</h4><p class="mod">→ Módulo 7 · Optimización</p></div>
+        <div class="pain reveal"><h4>“Subo el presupuesto y el resultado se cae.”</h4><p class="mod">→ Módulo 8 · Escalamiento</p></div>
+      </div>
+    </div>
+
+    <div class="where">
+      <div class="sec-h reveal">
+        <h3>Casi nunca el problema está donde crees.</h3>
+        <p>No siempre es el anuncio. Aquí aprendes a ver cuál es.</p>
+      </div>
+      <div class="w-grid">
+        <div class="w-cell reveal"><span class="n">01</span><h4>Los números</h4><p>Sin CAC, CPL, ROAS, márgenes y LTV claros, no sabes cuánto puedes pagar por un cliente.</p></div>
+        <div class="w-cell reveal"><span class="n">02</span><h4>La oferta</h4><p>Mejorar tu oferta puede ser más rentable que optimizar tus anuncios.</p></div>
+        <div class="w-cell reveal"><span class="n">03</span><h4>El funnel</h4><p>Dónde pierdes ventas sin darte cuenta, y cómo recuperar a los prospectos que ya pagaste.</p></div>
+        <div class="w-cell reveal"><span class="n">04</span><h4>El anuncio</h4><p>Hooks, copy y formatos que detienen el scroll y atraen al comprador correcto.</p></div>
+      </div>
+    </div>
+
+    <div class="pillars" id="pilares-pm">
+      <div class="sec-h reveal">
+        <h3>De entender tus números a escalar campañas rentables.</h3>
+        <p>8 módulos y 2 Implementation Days en 5 semanas. Explóralos.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Recorrido de Paid Media">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="pm-panel" data-t="pmnum"><span class="i">01</span>Tus números</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmoferta"><span class="i">02</span>Oferta y funnel</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmads"><span class="i">03</span>Anuncios PRO + IA</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmmeta"><span class="i">04</span>Meta Ads</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmescala"><span class="i">05</span>Optimizar y escalar</button>
+      </div>
+      <div class="panel" id="pm-panel" role="tabpanel"></div>
+    </div>
+
+    <div class="audit reveal">
+      <div>
+        <h3>Tus campañas, revisadas por expertos <span>antes de invertir un solo dólar.</span></h3>
+        <p class="why">En el Implementation Day 2 auditamos tus campañas una por una, con el mismo criterio que usamos en nuestras propias cuentas, y sales con luz verde del equipo.</p>
+      </div>
+      <ol>
+        <li><span><b>Todas tus dudas, resueltas en vivo.</b>Te acompañamos en cada punto que te frenó al construir tus campañas.</span></li>
+        <li><span><b>Auditoría antes de lanzar.</b>Estructura, objetivo, presupuesto, segmentación y anuncios, revisados uno por uno.</span></li>
+        <li><span><b>Medición conectada desde el día uno.</b>Tus conversiones y tu base de clientes conectadas para atraer prospectos más calificados.</span></li>
+      </ol>
+    </div>
+
+    <div class="mentors" id="mentores-pm">
+      <div class="sec-h reveal">
+        <h3>Aprende de quienes lo hacen todos los días.</h3>
+        <p>Toca cada uno para ver su prueba.</p>
+      </div>
+      <div class="m-grid three" id="pm-mentors"></div>
+    </div>
+
+    <div class="fit">
+      <div class="sec-h reveal">
+        <h3>Hecho para quien ya vende y quiere crecer.</h3>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-col yes reveal">
+          <span class="lbl">Es para ti si</span>
+          <ul>
+            <li>Eres dueño o founder, ya vendes y quieres crecer con anuncios.</li>
+            <li>Diriges marketing o ventas.</li>
+            <li>Tienes un negocio de infoproductos, servicios o high ticket.</li>
+            <li>Hoy delegas tu pauta y quieres dirigirla con criterio.</li>
+          </ul>
+        </div>
+        <div class="fit-col no reveal">
+          <span class="lbl">No es para ti si</span>
+          <ul>
+            <li>Buscas un truco o una configuración mágica.</li>
+            <li>No tienes un producto o servicio que ya se pueda vender.</li>
+            <li>Quieres que te administren las campañas: eso es consultoría y no está incluido.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="take">
+      <div class="list reveal">
+        <h3>No te llevas un curso. Te llevas un sistema funcionando.</h3>
+        <ul>
+          <li><span><b>Tus números:</b> CAC máximo, CAC objetivo, presupuesto y punto de equilibrio con tus datos reales.</span></li>
+          <li><span><b>Tu oferta y funnel:</b> la oferta correcta y el recorrido ideal para convertir tráfico en clientes.</span></li>
+          <li><span><b>Tus anuncios:</b> con hook, mensaje y formato, listos para publicar.</span></li>
+          <li><span><b>Tus campañas:</b> construidas paso a paso y auditadas por el equipo antes de invertir.</span></li>
+          <li><span><b>Tu sistema de mejora:</b> rutina de optimización y método de escalamiento basados en datos.</span></li>
+          <li>3 bonos: biblioteca de implementación de Meta Ads, caja de herramientas (calculadoras, plantillas y matrices de anuncios) y masterclasses privadas con Andrés Bilbao y expertos invitados.</li>
+          <li>Acceso por un año a todas las grabaciones en el Hub de 30X, y certificado al terminar.</li>
+        </ul>
+      </div>
+      <div class="price reveal">
+        <span class="lbl">Inversión</span>
+        <span class="pname">Paid Media y Aceleración Comercial</span>
+        <span class="amt"><small>USD</small><span id="pm-amt">2.000</span></span>
+        <span class="pay" id="pm-pay">Precio de lanzamiento hasta el 13 de diciembre de 2026. Desde el 14 de diciembre, USD 2.500.</span>
+        <div class="dl">
+          <div><span>Fecha</span><span>Desde el 26 ene 2027 · 5 semanas</span></div>
+          <div><span>Clases</span><span>10 en vivo + 2 días de preguntas</span></div>
+          <div><span>Modalidad</span><span>100% online, en vivo y grabado</span></div>
+          <div><span>Grabaciones</span><span>Acceso por 1 año</span></div>
+        </div>
+        <a class="btn btn-neon wa" href="#" target="_blank" rel="noopener">Clic aquí para confirmar</a>
+        <a class="btn btn-ghost alt" href="https://30x.com/paidmedia" target="_blank" rel="noopener">Ver el programa en 30x.com/paidmedia</a>
+      </div>
+    </div>
+
+    <p class="close-q reveal">Empieza por los números. <span>Termina con tus campañas auditadas y listas para publicar,</span> de la mano de quienes invierten en pauta todos los días.</p>
   </div>
 </section>
 
@@ -524,6 +810,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <details><summary>¿Puedo tomar los dos programas?</summary><p>Sí. Los horarios no se cruzan: Instagram &amp; TikTok es lunes y miércoles de 12:00 m a 2:00 p.m., y LinkedIn es martes y jueves de 12:00 m a 2:00 p.m. (hora Colombia). En tu llamada definimos si te conviene uno o los dos, y en qué orden.</p></details>
     <details><summary>¿Necesito tener seguidores o experiencia en redes?</summary><p>No. Funciona desde cualquier punto de partida, con o sin presencia en redes y con o sin equipo de ventas. Andrés Bilbao, cofundador de Rappi, pasó de no existir en redes a más de 1 millón de seguidores en Instagram y 150 mil en LinkedIn.</p></details>
     <details><summary>¿Y si no puedo asistir a una sesión en vivo?</summary><p>Todas las sesiones quedan grabadas. Tienes acceso por un año a las grabaciones, los materiales y la comunidad en el Hub de 30X.</p></details>
+    <details><summary>¿Puedo combinar Paid Media con Instagram &amp; TikTok o con LinkedIn?</summary><p>Sí. Paid Media funciona solo o junto a tu programa de redes: lo orgánico construye la atención o las relaciones, y la pauta en Meta las acelera. En tu llamada vemos si te conviene combinarlos y en qué orden.</p></details>
+    <details><summary>¿Paid Media pide experiencia o un presupuesto mínimo de pauta?</summary><p>No hace falta experiencia: el programa empieza por tus números y tu oferta, y el Módulo 5 te lleva de cero a campañas profesionales en Meta. Tampoco hay un mínimo obligatorio de pauta: en el Módulo 1 y en el Implementation Day 1 calculas tu presupuesto con tus números reales.</p></details>
+    <details><summary>¿Paid Media cubre Google o TikTok? ¿Me manejan las campañas?</summary><p>El programa es solo de Meta Ads (Facebook e Instagram). Aprendes a construir y dirigir tus campañas, y el equipo las audita antes de que inviertas; administrarlas por ti es consultoría y no está incluido.</p></details>
     <details><summary>¿Es un curso de teoría?</summary><p>No. Cada sesión termina con un entregable construido sobre tu propio negocio. Si no lo puedes ejecutar la semana siguiente, no está en el programa.</p></details>
   </div>
 </section>
@@ -547,6 +836,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 (function(){
   var F='https://framerusercontent.com/images/';
   var img=function(id,ext){return F+id+'.'+ext+'?scale-down-to=512';};
+  var PMIMG=(document.querySelector('meta[name="asesor-wa"]')?'../':'')+'paidmedia/';
 
   /* ---------- Mentores ---------- */
   var M={
@@ -570,7 +860,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       more:'En 2025 Favikon la nombró la creadora con mayor impacto en LinkedIn en español. Más de 1.200 días consecutivos publicando y más de 200 ejecutivos transformados con su método.'},
     cortes:{n:'Sebastián Cortés',r:'Sistema comercial y outbound',t:'Líder de estrategia Outbound B2B en 30X · ex Rappi',ph:img('YVtoxuZpFvxXvsWG33YU6oLUjb8','jpeg'),
       hl:'Dirige el outbound de 30X: sus campañas en LinkedIn con IA logran 20% de tasa de respuesta.',
-      more:'En Rappi gestionó USD 15 millones por trimestre en growth y subió la conversión global de 7% a 9%. Más de 8 años construyendo crecimiento en tech, proptech, retail y startups.'}
+      more:'En Rappi gestionó USD 15 millones por trimestre en growth y subió la conversión global de 7% a 9%. Más de 8 años construyendo crecimiento en tech, proptech, retail y startups.'},
+    /* Paid Media (ficha oficial, 10 dic 2026). Fotos del deck en /redes/paidmedia/; las páginas de asesor viven un nivel abajo. */
+    navarro:{n:'Alberto Navarro',r:'Consultor y director de marketing',t:'Director de marketing de negocios de cursos de 7 cifras anuales',ph:PMIMG+'navarro.jpg',pos:'50% 30%',
+      hl:'Más de USD 28 millones en ventas rastreables para sus clientes y más de 75.000 ventas en Hotmart.',
+      more:'Vende online desde 2016 e infoproductos desde 2019, desde low ticket hasta high tickets de USD 90.000. Con sus clientes ha ganado 5 premios Hotmart Galaxy.'},
+    victoriapm:{n:'Anderson Victoria',r:'Pauta, datos e IA',t:'Director de Paid Media de 30X',ph:PMIMG+'victoria.jpg',pos:'50% 35%',
+      hl:'Construye máquinas de crecimiento predecibles: datos, pauta e IA aplicada a la conversión.',
+      more:'Trabaja con marcas digitales, e-commerce y educación digital en Latinoamérica, y usa IA para probar anuncios hasta 10 veces más rápido.'},
+    bilbaopm:{n:'Andrés Bilbao',r:'Masterclasses privadas',t:'Cofundador de Rappi y de 30X',ph:img('rWPuBgRa8Jo2l04IrBgHgeVnJ0','jpg'),pos:'50% 20%',
+      hl:'Comparte los playbooks con los que escaló Rappi a 9 países.',
+      more:'Da las masterclasses privadas del programa (Bono 3), con expertos invitados: negocios, dirección de equipos, IA, ventas y crecimiento.'}
   };
   function mentorCard(k){
     var m=M[k];
@@ -583,6 +883,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   }
   ['bilbao','otalora','prieto','sanchez','victoria'].forEach(function(k){document.getElementById('ig-mentors').appendChild(mentorCard(k));});
   ['luque','cortes'].forEach(function(k){document.getElementById('li-mentors').appendChild(mentorCard(k));});
+  ['navarro','victoriapm','bilbaopm'].forEach(function(k){document.getElementById('pm-mentors').appendChild(mentorCard(k));});
 
   /* ---------- Pilares ---------- */
   var P={
@@ -603,10 +904,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       who:['luque'],proof:'<b>Daniela Luque Díaz</b> pasó de 705 conexiones a más de 600.000 seguidores con este método.'},
     caza:{res:'Sal a buscar a quien te necesita, justo cuando te necesita.',why:'Una máquina de prospección con IA que encuentra a las empresas listas para comprar, les escribe uno a uno con tu voz y te llena la agenda de reuniones B2B, sin depender de referidos.',
       li:['Señales de compra: la empresa contrata, se expande, cambia de directivo o lanza algo.','Tu lista de cuentas con nombre y apellido de quien decide, armada en Sales Navigator.','Mensajes hiperpersonalizados con IA y envío automático con límites seguros.','Un tablero con contactados, respuestas, reuniones y cierres, para ajustar con datos y no por corazonada.'],
-      who:['cortes'],proof:'Las campañas de outbound que dirige <b>Sebastián Cortés</b> en 30X logran <b>20% de tasa de respuesta</b>.'}
+      who:['cortes'],proof:'Las campañas de outbound que dirige <b>Sebastián Cortés</b> en 30X logran <b>20% de tasa de respuesta</b>.'},
+    /* Paid Media: sin mentor por módulo (la ficha no lo asigna); el lado muestra el módulo y con qué sales. */
+    pmnum:{res:'Sabes cuánto puedes invertir y seguir siendo rentable.',why:'Antes de tocar un anuncio, los números. Sin CAC, CPL, ROAS, márgenes y LTV claros, no sabes cuánto puedes pagar por un cliente.',
+      li:['CAC, CPL, ROAS, márgenes y LTV, aterrizados a tu negocio.','Cuánto puedes pagar por un cliente y cuánto invertir.','Por qué hay empresas que pagan 3 veces más por un cliente y siguen siendo más rentables.','El equipo te ayuda a calcular tu presupuesto ideal y tu punto de equilibrio.'],
+      mod:'Módulo 1 · Los números',out:'Tu CAC máximo, tu CAC objetivo, tu presupuesto y tu punto de equilibrio, con tus datos reales.'},
+    pmoferta:{res:'Una oferta difícil de rechazar y un funnel que no pierde ventas.',why:'Mejorar tu oferta puede ser más rentable que optimizar tus anuncios. Y el funnel decide si el tráfico que pagas se vuelve cliente.',
+      li:['A qué compradores apuntar.','Cómo hacer tu oferta más difícil de rechazar sin bajar precios.','WhatsApp, formulario o venta directa: el funnel correcto para tu negocio.','Dónde pierdes ventas y cómo venderles más a los prospectos que ya pagaste.'],
+      mod:'Módulos 2 y 3 · La oferta y Funnels',out:'La oferta correcta y el recorrido ideal para convertir tráfico en clientes.'},
+    pmads:{res:'Anuncios que detienen el scroll y atraen al comprador correcto.',why:'La anatomía de un anuncio que vende y un método para encontrar y producir anuncios ganadores de forma constante.',
+      li:['Hooks, copy y formatos: qué anuncios funcionan para tu negocio.','Competidores y ángulos de venta para no quedarte sin ideas.','Implementation Day 1: revisamos tus anuncios en vivo y calculamos tu presupuesto con tus números reales.','Auditoría de tu Instagram y definición de tu funnel ideal junto al equipo.'],
+      mod:'Módulo 4 + Implementation Day 1',out:'Anuncios listos para publicar y tu funnel definido.'},
+    pmmeta:{res:'Tus campañas, construidas paso a paso.',why:'De cero a campañas profesionales en Meta (Facebook e Instagram). No necesitas experiencia previa.',
+      li:['Píxel, conversiones y cómo funciona el algoritmo de Meta.','Construcción paso a paso en el administrador de anuncios, con una estructura simple.','Clientes de calidad: audiencias personalizadas y similares, formularios con lógica condicional, WhatsApp y remarketing.','Implementation Day 2: auditamos cada campaña antes de lanzarla.'],
+      mod:'Módulos 5 y 6 + Implementation Day 2',out:'Tus campañas aprobadas por el equipo, listas para publicar.'},
+    pmescala:{res:'Sabes qué tocar, cuándo esperar y cuándo subir el presupuesto.',why:'Las métricas que de verdad importan y un método para crecer sin dañar una campaña rentable.',
+      li:['Cómo detectar si el problema es el anuncio, la oferta, el funnel o la estrategia.','Cuándo optimizar y cuándo esperar, con los SOPs del propio equipo.','Nuevos anuncios ganadores sin desperdiciar presupuesto.','Cuándo y cuánto subir el presupuesto; LTV, escaleras de valor y marca.'],
+      mod:'Módulos 7 y 8 · Optimización y Escalamiento',out:'Una rutina de optimización y un método de escalamiento basados en datos.'}
   };
   function render(panel,key){
     var p=P[key];
+    if(!p.who){
+      panel.innerHTML='<div><p class="res">'+p.res+'</p><p class="why">'+p.why+'</p><ul>'+p.li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'+
+        '<div class="side"><span class="lbl">En el programa</span><div class="chips"><span class="chip acc">'+p.mod+'</span></div><span class="lbl">Sales con</span><div class="proof">'+p.out+'</div></div>';
+      panel.removeAttribute('data-anim');void panel.offsetWidth;panel.setAttribute('data-anim','');
+      return;
+    }
     var t=p.who.map(function(k){var m=M[k];return '<div class="teacher"><img alt="" loading="lazy" src="'+m.ph+'"'+(m.pos?' style="object-position:'+m.pos+'"':'')+'><div><b>'+m.n+'</b><span>'+m.t+'</span></div></div>';}).join('');
     panel.innerHTML='<div><p class="res">'+p.res+'</p><p class="why">'+p.why+'</p><ul>'+p.li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'+
       '<div class="side"><span class="lbl">Te lo enseña</span>'+t+'<div class="proof">'+p.proof+'</div></div>';
@@ -643,7 +966,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
      El correo trae ?cita=<fecha y hora>&p=ig|li[&w=<número 30X del closer>] */
   (function(){
     var q=new URLSearchParams(location.search);
-    var progs={ig:'Instagram & TikTok for Business',li:'LinkedIn Sales 2.0'};
+    var progs={ig:'Instagram & TikTok for Business',li:'LinkedIn Sales 2.0',pm:'Paid Media y Aceleración Comercial'};
     var cita=(q.get('cita')||'').slice(0,80);
     var prog=progs[q.get('p')]||'';
     /* Página de cada asesor: /redes/<asesor>/ lleva la meta asesor-wa con su WhatsApp 30X.
@@ -672,6 +995,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       }
     }
   })();
+
+  /* ---------- Paid Media: precio de lanzamiento USD 2.000 hasta el 13 dic 2026; desde el 14 dic (hora Colombia), USD 2.500 ---------- */
+  if(Date.now()>=Date.parse('2026-12-14T00:00:00-05:00')){
+    var pa=document.getElementById('pm-amt'),pp=document.getElementById('pm-pay');
+    if(pa)pa.textContent='2.500';
+    if(pp)pp.textContent='Inversión del programa completo.';
+  }
 
   /* ---------- YouTube ---------- */
   document.querySelectorAll('[data-yt]').forEach(function(b){
@@ -704,13 +1034,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   /* ---------- Ruta activa (nav) ---------- */
   var links=document.querySelectorAll('.route a');
-  var secs=[document.getElementById('instagram-tiktok'),document.getElementById('linkedin')];
+  var secs=[document.getElementById('instagram-tiktok'),document.getElementById('linkedin'),document.getElementById('paidmedia')];
   function spy(){
     var y=window.scrollY+window.innerHeight*.35;var cur=null;
     secs.forEach(function(s){if(y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight)cur=s.id;});
     links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});
   }
   window.addEventListener('scroll',spy,{passive:true});spy();
+
+  /* ---------- Ancla (#paidmedia, #linkedin…): la fuente y las imágenes cargan después del salto inicial y
+     corren la página; al terminar de cargar se vuelve a la sección, salvo que la persona ya se haya movido. ---------- */
+  (function(){
+    var id=decodeURIComponent(location.hash.slice(1));var tg=id&&document.getElementById(id);
+    if(!tg)return;
+    var moved=false;var mark=function(){moved=true;};
+    ['wheel','touchmove','keydown','mousedown'].forEach(function(e){window.addEventListener(e,mark,{passive:true});});
+    function fix(){
+      if(moved)return;
+      var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';
+      tg.scrollIntoView({block:'start'});h.style.scrollBehavior=b;
+    }
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
+    window.addEventListener('load',function(){fix();setTimeout(fix,600);});
+  })();
 
   /* ---------- Reveal ---------- */
   if('IntersectionObserver' in window){
