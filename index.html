@@ -237,6 +237,7 @@ p{margin:0}
 .price .amt{font-size:clamp(46px,6vw,66px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .price .amt small{font-size:18px;font-weight:700;color:var(--soft);letter-spacing:0;margin-right:6px}
 .price .pay{font-size:14.5px;color:#d6d4cb}
+.price .was{display:block;font-size:22px;font-weight:700;color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px;margin-bottom:4px}
 .price .dl{display:grid;gap:8px;font-size:14px;color:#cfcdc4;padding-top:14px;border-top:1px solid var(--line)}
 .price .dl div{display:flex;justify-content:space-between;gap:12px}
 .price .dl span:first-child{color:var(--dim)}
@@ -764,8 +765,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="price reveal">
         <span class="lbl">Inversión</span>
         <span class="pname">Paid Media y Aceleración Comercial</span>
+        <span class="was" id="pm-was">USD 3.000</span>
         <span class="amt"><small>USD</small><span id="pm-amt">2.000</span></span>
-        <span class="pay" id="pm-pay">Precio de lanzamiento hasta el 13 de diciembre de 2026. Desde el 14 de diciembre, USD 2.500.</span>
+        <span class="pay" id="pm-pay">Precio de la generación fundadora, solo hasta el 14 de diciembre.</span>
         <div class="dl">
           <div><span>Inicio</span><span>26 ene 2027 · 5 semanas</span></div>
           <div><span>Horario</span><span>Martes y jueves, 6:30 a 8:30 p.m. (hora Colombia)</span></div>
@@ -795,6 +797,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <details><summary>¿Puedo combinar Paid Media con Instagram &amp; TikTok o con LinkedIn?</summary><p>Sí. Paid Media funciona solo o junto a tu programa de redes: lo orgánico construye la atención o las relaciones, y la pauta en Meta las acelera. En tu llamada vemos si te conviene combinarlos y en qué orden.</p></details>
     <details><summary>¿Paid Media pide experiencia o un mínimo de inversión en anuncios?</summary><p>No hace falta experiencia: arrancas por tus números y llegas paso a paso a tus campañas en Facebook e Instagram. Tampoco hay un mínimo obligatorio: en el programa calculas cuánto invertir con tus propios números.</p></details>
     <details><summary>¿Paid Media cubre Google o TikTok? ¿Me manejan las campañas?</summary><p>Es solo de Facebook e Instagram (Meta Ads). Aprendes a armar y manejar tus campañas, y el equipo las revisa antes de que inviertas. No las manejamos por ti.</p></details>
+    <details><summary>¿Y si arranco Paid Media y no me convence?</summary><p>Tu inversión no se pierde: una vez arrancado el programa, puedes usar ese mismo dinero en otro programa de 30X.</p></details>
     <details><summary>¿Cuándo son las clases de Paid Media?</summary><p>Martes y jueves de 6:30 a 8:30 p.m. (hora Colombia), desde el 26 de enero de 2027, durante 5 semanas. Si te pierdes una, queda grabada.</p></details>
     <details><summary>¿Es un curso de teoría?</summary><p>No. Cada sesión termina con un entregable construido sobre tu propio negocio. Si no lo puedes ejecutar la semana siguiente, no está en el programa.</p></details>
   </div>
@@ -979,9 +982,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     }
   })();
 
-  /* ---------- Paid Media: precio de lanzamiento USD 2.000 hasta el 13 dic 2026; desde el 14 dic (hora Colombia), USD 2.500 ---------- */
-  if(Date.now()>=Date.parse('2026-12-14T00:00:00-05:00')){
-    var pa=document.getElementById('pm-amt'),pp=document.getElementById('pm-pay');
+  /* ---------- Paid Media (JP, 10 dic 2026): USD 3.000 tachado -> 2.000 hasta el 14 dic 2026 en la noche; desde el 15 dic 00:00 (hora Colombia), USD 2.500 sin tachado ---------- */
+  if(Date.now()>=Date.parse('2026-12-15T00:00:00-05:00')){
+    var pa=document.getElementById('pm-amt'),pp=document.getElementById('pm-pay'),pw=document.getElementById('pm-was');
+    if(pw)pw.remove();
     if(pa)pa.textContent='2.500';
     if(pp)pp.textContent='Inversión del programa completo.';
   }
