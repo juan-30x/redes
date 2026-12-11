@@ -89,15 +89,9 @@ p{margin:0}
 /* ELIGE TU RUTA */
 .choose{padding:clamp(20px,4vw,40px) 0 clamp(64px,9vw,110px)}
 .choose .q{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:860px){.paths{grid-template-columns:1fr}}
-/* Paid Media = acelerador (cross-selling, JP 10 dic 2026): tarjeta ancha debajo de las dos de redes */
-.plus{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:4px 0 -4px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
-.plus::before,.plus::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(154,134,255,.45),transparent)}
-.path.pm{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .9fr;gap:14px 40px;align-items:start}
-.path.pm .pm-l,.path.pm .pm-r{display:flex;flex-direction:column;gap:16px;min-width:0}
-.path.pm .pm-r{height:100%}
-@media(max-width:860px){.path.pm{grid-template-columns:1fr}}
+/* Tres programas, tres tarjetas iguales (homogeneización, 11 dic 2026) */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.paths{grid-template-columns:1fr}}
 .path.pm::before{background:radial-gradient(80% 70% at 100% 0%,rgba(154,134,255,.22),transparent 65%)}
 .path.pm:hover{border-color:rgba(154,134,255,.6)}
 .path.pm .tag{color:var(--pm)}
@@ -139,6 +133,7 @@ p{margin:0}
 .prog .intro{margin-top:20px;max-width:60ch;font-size:clamp(16px,1.9vw,19px);color:#cfcdc4}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .meta .chip{border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+@media(max-width:560px){.meta .chip{white-space:normal}}
 
 .top{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
 @media(max-width:940px){.top{grid-template-columns:1fr}}
@@ -246,7 +241,7 @@ p{margin:0}
 .close-q{margin-top:clamp(48px,6vw,72px);font-size:clamp(24px,3.4vw,40px);font-weight:900;line-height:1.1;letter-spacing:-.03em;max-width:30ch}
 .close-q span{color:var(--acc)}
 
-/* Puente a Paid Media dentro de IG y LinkedIn (cross-selling, JP 10 dic 2026) */
+/* Venta cruzada (11 dic 2026): fuerte entre Instagram & TikTok y Paid Media; en LinkedIn, solo una nota honesta (.bridge.soft) */
 .bridge{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:center;padding:clamp(22px,3vw,32px);border-radius:22px;border:1px dashed rgba(154,134,255,.55);background:radial-gradient(80% 120% at 100% 0%,rgba(154,134,255,.14),transparent 65%),var(--raised)}
 @media(max-width:760px){.bridge{grid-template-columns:1fr}}
 .bridge .k{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
@@ -255,20 +250,15 @@ p{margin:0}
 .bridge p{margin-top:10px;color:#d6d4cb;font-size:15.5px;max-width:64ch}
 .bridge .btn{background:linear-gradient(90deg,var(--pm),var(--pm-2));color:#000;white-space:nowrap}
 .bridge .btn:hover{transform:translateY(-2px)}
-/* Orgánico construye · Pauta acelera */
-.combo{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
-@media(max-width:860px){.combo{grid-template-columns:1fr}.combo .op{transform:rotate(90deg)}}
-.combo .side-c{padding:clamp(20px,3vw,30px);border-radius:20px;border:1px solid var(--line);background:var(--raised)}
-.combo .side-c.acc-c{border-color:color-mix(in srgb,var(--acc) 50%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 14%,#111),#0c0c0c 70%)}
-.combo .lbl{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
-.combo .acc-c .lbl{color:var(--acc)}
-.combo h4{margin-top:8px;font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.1}
-.combo ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.combo li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;color:#e4e2da}
-.combo li::before{content:"✔";color:var(--soft);font-weight:900}
-.combo .acc-c li::before{color:var(--acc)}
-.combo .op{display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--acc)}
-.combo-note{margin-top:14px;font-size:14px;color:var(--dim)}
+/* Desde Paid Media, el puente vuelve a Instagram & TikTok con sus colores */
+.bridge.to-ig{border-color:rgba(255,94,168,.55);background:radial-gradient(80% 120% at 100% 0%,rgba(255,94,168,.14),transparent 65%),var(--raised)}
+.bridge.to-ig .k{color:var(--ig)}
+.bridge.to-ig h4 span{background:linear-gradient(90deg,var(--ig),var(--ig-2));-webkit-background-clip:text;background-clip:text}
+.bridge.to-ig .btn{background:linear-gradient(90deg,var(--ig),var(--ig-2))}
+/* LinkedIn: nota corta, sin botón llamativo */
+.bridge.soft{border-style:solid;border-color:var(--line);background:var(--raised)}
+.bridge.soft h4{font-size:clamp(19px,2.2vw,24px)}
+.bridge.soft .btn{background:transparent;color:var(--pm);border:1px solid rgba(154,134,255,.55)}
 
 /* Paid Media */
 .qcard{position:relative;padding:clamp(24px,3.4vw,40px);border-radius:24px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 18%,#111),#0c0c0c 65%);box-shadow:0 30px 80px rgba(0,0,0,.55)}
@@ -276,46 +266,11 @@ p{margin:0}
 .qcard .qq{margin-top:16px;font-size:clamp(26px,3.3vw,40px);font-weight:900;line-height:1.08;letter-spacing:-.03em}
 .qcard .qa{margin-top:16px;font-size:16.5px;color:#d6d4cb}
 .qcard .qa b{color:var(--ink)}
-.pain-grid.six{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:900px){.pain-grid.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.pain-grid.six{grid-template-columns:1fr}}
-.pain .mod{margin-top:12px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--acc)}
-.where{margin-top:clamp(48px,6vw,72px)}
-.w-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:900px){.w-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.w-grid{grid-template-columns:1fr}}
-.w-cell{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--raised)}
-.w-cell .n{font-size:13px;font-weight:900;color:var(--acc)}
-.w-cell h4{margin-top:8px;font-size:19px;font-weight:800}
-.w-cell p{margin-top:8px;font-size:14.5px;color:var(--soft)}
 .chip.acc{border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--ink);background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.audit{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(20px,4vw,48px);padding:clamp(24px,3.4vw,44px);border-radius:24px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),var(--raised)}
-@media(max-width:900px){.audit{grid-template-columns:1fr}}
-.audit h3{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.03em}
-.audit h3 span{color:var(--acc)}
-.audit .why{margin-top:14px;color:#cfcdc4;font-size:16.5px}
-.audit ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:a}
-.audit li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:15.5px;color:#e4e2da}
-.audit li::before{content:"0" counter(a);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);font-size:12px;font-weight:900}
-.audit li b{display:block;color:var(--ink)}
 .m-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){.m-grid.three{grid-template-columns:1fr}}
 .m-grid.three .mentor .ph{aspect-ratio:4/3}
 .prog.pm .mentor .ph img{filter:grayscale(1)}
-.fit{margin-top:clamp(64px,8vw,104px)}
-.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:760px){.fit-grid{grid-template-columns:1fr}}
-.fit-col{padding:clamp(20px,3vw,30px);border-radius:20px;border:1px solid var(--line);background:var(--raised)}
-.fit-col .lbl{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.fit-col.yes .lbl{color:var(--acc)}
-.fit-col.no .lbl{color:var(--dim)}
-.fit-col ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
-.fit-col li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15.5px;color:#e4e2da}
-.fit-col.yes li::before{content:"✔";color:var(--acc);font-weight:900}
-.fit-col.no li::before{content:"✕";color:var(--dim);font-weight:900}
-.fit-col.no li{color:var(--soft)}
-.price .alt{width:100%;margin-top:0}
-.price .btn+.btn{margin-top:10px}
 
 /* LOGOS */
 .logos{padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line);overflow:hidden}
@@ -335,6 +290,9 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:22px;line-height:1;color:var(--neon);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin-top:10px;color:var(--soft);max-width:70ch}
+.faq .fg{margin:34px 0 4px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.faq .fg:first-of-type{margin-top:8px}
+.faq .fg.ig{color:var(--ig)}.faq .fg.li{color:var(--li)}.faq .fg.pm{color:var(--pm)}
 
 /* FINAL */
 .final{padding:clamp(72px,10vw,130px) 0;text-align:center;border-top:1px solid var(--line);background:radial-gradient(60% 60% at 50% 100%,rgba(233,255,123,.10),transparent 70%)}
@@ -390,7 +348,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="manifest" aria-label="Por qué ahora">
   <div class="wrap reveal">
     <p class="big">La atención es el nuevo activo de tu negocio. <span>Hoy hay gente con menos experiencia que tú llenándose de clientes en redes, solo porque se muestra.</span></p>
-    <p class="sub">No se trata de hacerte viral ni de bailar en cámara. Se trata de que te vean las personas correctas, de que confíen en ti y de que te compren. Lo que cambia es <b>a quién le vendes</b>, y eso define tu programa.</p>
+    <p class="sub">No se trata de hacerte viral ni de bailar en cámara. Se trata de que te vean las personas correctas, de que confíen en ti y de que te compren. Lo que cambia es <b>a quién le vendes</b> y si quieres sumarle anuncios, y eso define tu programa.</p>
   </div>
 </section>
 
@@ -405,7 +363,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         </div>
         <span class="tag">Le vendes a personas o empresas pequeñas</span>
         <h3>Instagram &amp; TikTok for Business</h3>
-        <p class="who">Si le vendes a <b>personas o a pequeñas empresas</b>, y la compra se decide rápido, por confianza, en un DM o en un WhatsApp. Marca personal, servicios, productos, B2C.</p>
+        <p class="who">Si le vendes a <b>personas o a pequeñas empresas</b>, y la compra se decide rápido, por confianza, en un DM o en un WhatsApp. Marca personal, servicios y productos.</p>
         <div class="chips"><span class="chip">Que te vean</span><span class="chip">Que te crean</span><span class="chip">Que te compren</span></div>
         <span class="go">Instagram &amp; TikTok es para mí <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
       </a>
@@ -415,25 +373,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         </div>
         <span class="tag">Le vendes a empresas</span>
         <h3>LinkedIn Sales 2.0</h3>
-        <p class="who">Si vendes <b>tickets altos a empresas</b> y cierras negocios B2B que se construyen con confianza y en ciclos largos. Consultoría, servicios profesionales, tecnología, industria.</p>
+        <p class="who">Si vendes <b>tickets altos a empresas</b> y tus negocios se construyen con confianza y en ciclos largos. Consultoría, servicios profesionales, tecnología, industria.</p>
         <div class="chips"><span class="chip">Autoridad</span><span class="chip">Posicionamiento</span><span class="chip">Salir a cazar</span></div>
         <span class="go">LinkedIn es para mí <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
       </a>
-      <p class="plus reveal">+ El acelerador</p>
       <a class="path pm reveal" href="#paidmedia" data-pick="pm">
-        <div class="pm-l">
-          <div class="icons" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#9a86ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.2C4.2 7.2 2.6 9.9 2.6 12.6c0 2.2 1.1 3.6 2.9 3.6 1.9 0 3.2-1.7 5-4.8l1.3-2.2c1.5-2.4 2.7-2 3.9-2 2.6 0 4.5 2.6 4.5 5.6 0 2.1-1 3.4-2.7 3.4-1.8 0-2.9-1.5-4.8-4.6l-1.6-2.6C9.8 7.1 8.3 7.2 6.6 7.2z"/></svg>
-            <svg viewBox="0 0 24 24" fill="none" stroke="#5fe0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg>
-          </div>
-          <span class="tag">Multiplica lo que ya construiste en redes</span>
-          <h3>Paid Media y Aceleración Comercial</h3>
+        <div class="icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#9a86ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 7.2C4.2 7.2 2.6 9.9 2.6 12.6c0 2.2 1.1 3.6 2.9 3.6 1.9 0 3.2-1.7 5-4.8l1.3-2.2c1.5-2.4 2.7-2 3.9-2 2.6 0 4.5 2.6 4.5 5.6 0 2.1-1 3.4-2.7 3.4-1.8 0-2.9-1.5-4.8-4.6l-1.6-2.6C9.8 7.1 8.3 7.2 6.6 7.2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5fe0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg>
         </div>
-        <div class="pm-r">
-          <p class="who">Ya construiste la atención con <b>Instagram &amp; TikTok</b> o las relaciones con <b>LinkedIn</b>. Paid Media lo multiplica con anuncios en Facebook e Instagram, sabiendo desde antes cuánto invertir y cuánto te va a dejar. Martes y jueves en la noche: no se cruza con tu programa de redes.</p>
-          <div class="chips"><span class="chip">Tus números</span><span class="chip">Tus anuncios</span><span class="chip">Campañas revisadas</span></div>
-          <span class="go">Quiero acelerar con Paid Media <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
-        </div>
+        <span class="tag">Ya vendes y quieres crecer con anuncios</span>
+        <h3>Paid Media y Aceleración Comercial</h3>
+        <p class="who">Si tu negocio <b>ya vende</b> y quieres crecer con <b>anuncios en Facebook e Instagram</b>, sabiendo desde antes cuánto invertir y cuánto te va a dejar. Funciona solo o junto a Instagram &amp; TikTok.</p>
+        <div class="chips"><span class="chip">Tus números</span><span class="chip">Tus anuncios</span><span class="chip">Campañas revisadas</span></div>
+        <span class="go">Paid Media es para mí <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></span>
       </a>
     </div>
   </div>
@@ -448,7 +401,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <h2>Deja de estar en redes. <span class="acc">Empieza a vender desde ellas.</span></h2>
         <p class="intro">Seis semanas para instalar la máquina que convierte la atención en clientes: contenido que no depende de la inspiración, formatos que ya explotan en tu nicho, una historia que detiene el scroll y un sistema que lleva esa atención al DM, al WhatsApp y a la venta. Orgánico, sin quemar pauta.</p>
         <div class="meta">
-          <span class="chip">6 semanas</span><span class="chip">Inicia 25 ene 2027</span><span class="chip">Lun y mié · 12:00 m a 2:00 p.m. (COL)</span><span class="chip">12 sesiones en vivo</span>
+          <span class="chip">6 semanas</span><span class="chip">Inicia 25 ene 2027</span><span class="chip">Lunes y miércoles · 12:00 m a 2:00 p.m. (hora Colombia)</span><span class="chip">12 sesiones en vivo</span>
         </div>
       </div>
       <div class="reveal">
@@ -492,8 +445,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
     <div class="mentors" id="mentores-ig">
       <div class="sec-h reveal">
-        <h3>Aprende de la mano de los mejores de Latinoamérica.</h3>
-        <p>Practitioners, no teóricos: cada uno domina una pieza del embudo y la hace todos los días. Toca cada uno para ver su prueba.</p>
+        <h3>Aprende con los mejores de Latinoamérica.</h3>
+        <p>No son teóricos: cada uno domina una pieza del camino hasta la venta y la hace todos los días. Toca cada uno para ver su prueba.</p>
       </div>
       <div class="m-grid" id="ig-mentors"></div>
     </div>
@@ -517,7 +470,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <span class="pay">Tarjeta de crédito o transferencia bancaria. Hasta 2 cuotas.</span>
         <div class="dl">
           <div><span>Fecha</span><span>Desde el 25 ene 2027 · 6 semanas</span></div>
-          <div><span>Sesiones</span><span>Lun y mié, 12:00 m a 2:00 p.m. (COL)</span></div>
+          <div><span>Sesiones</span><span>Lunes y miércoles, 12:00 m a 2:00 p.m. (hora Colombia)</span></div>
           <div><span>Modalidad</span><span>100% online, en vivo y grabado</span></div>
         </div>
         <a class="btn btn-neon wa" href="#" target="_blank" rel="noopener">Clic aquí para confirmar</a>
@@ -530,7 +483,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div>
         <span class="k">¿Y después?</span>
         <h4>Acelera con <span>Paid Media.</span></h4>
-        <p>Primero construyes la atención; después la multiplicas con anuncios en Facebook e Instagram. Tus mejores videos se vuelven tus anuncios, le vuelves a hablar a quien ya te vio y llegan más conversaciones a tu WhatsApp.</p>
+        <p>Lo orgánico construye la atención; la pauta la acelera. Con anuncios en Facebook e Instagram, tus mejores videos se vuelven tus anuncios, le vuelves a hablar a quien ya te vio y llegan más conversaciones a tu WhatsApp. Es martes y jueves en la noche: no se cruza con tu programa.</p>
       </div>
       <a class="btn" href="#paidmedia">Conoce Paid Media ↓</a>
     </div>
@@ -544,9 +497,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div class="reveal">
         <span class="kick"><span class="num">2</span>LinkedIn Sales 2.0</span>
         <h2>De invisible en LinkedIn a <span class="acc">referente de tu industria.</span></h2>
-        <p class="intro">En B2B nadie le compra a un desconocido. Seis semanas para que las empresas que quieres te reconozcan antes de que les escribas, y para construir la máquina de prospección con IA que sale a buscarlas y te llena la agenda de reuniones.</p>
+        <p class="intro">Cuando le vendes a empresas, nadie le compra a un desconocido. Seis semanas para que las empresas que quieres te reconozcan antes de que les escribas, y para construir la máquina de prospección con IA que sale a buscarlas y te llena la agenda de reuniones.</p>
         <div class="meta">
-          <span class="chip">6 semanas</span><span class="chip">Inicia 26 ene 2027</span><span class="chip">Mar y jue · 12:00 m a 2:00 p.m. (COL)</span><span class="chip">12 sesiones en vivo</span>
+          <span class="chip">6 semanas</span><span class="chip">Inicia 26 ene 2027</span><span class="chip">Martes y jueves · 12:00 m a 2:00 p.m. (hora Colombia)</span><span class="chip">12 sesiones en vivo</span>
         </div>
       </div>
       <div class="reveal">
@@ -589,7 +542,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="mentors" id="mentores-li">
       <div class="sec-h reveal">
         <h3>Aprende con quienes ya lo construyeron.</h3>
-        <p>Toca cada uno para ver su prueba.</p>
+        <p>Una construyó su autoridad en LinkedIn desde cero; el otro dirige la prospección de 30X. Toca cada uno para ver su prueba.</p>
       </div>
       <div class="m-grid two" id="li-mentors"></div>
     </div>
@@ -614,37 +567,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <span class="pay">Tarjeta de crédito o transferencia bancaria. Hasta 2 cuotas.</span>
         <div class="dl">
           <div><span>Fecha</span><span>Desde el 26 ene 2027 · 6 semanas</span></div>
-          <div><span>Sesiones</span><span>Mar y jue, 12:00 m a 2:00 p.m. (COL)</span></div>
+          <div><span>Sesiones</span><span>Martes y jueves, 12:00 m a 2:00 p.m. (hora Colombia)</span></div>
           <div><span>Modalidad</span><span>100% online, en vivo y grabado</span></div>
         </div>
         <a class="btn btn-neon wa" href="#" target="_blank" rel="noopener">Clic aquí para confirmar</a>
       </div>
     </div>
 
-    <p class="close-q reveal">Deja de prospectar como en 2014. <span>Construye la máquina B2B que agenda por ti,</span> de la mano de quienes ya la construyeron.</p>
+    <p class="close-q reveal">Deja de prospectar como en 2014. <span>Construye la máquina de venta a empresas que agenda por ti,</span> de la mano de quienes ya la construyeron.</p>
 
-    <div class="bridge reveal">
+    <!-- LinkedIn y Paid Media (11 dic 2026): Paid Media es solo Facebook e Instagram y no complementa la venta a pocas
+         empresas grandes. Regla de asignación de Conocimiento/Programas/Paid-Media/Entrenamiento closer Paid Media.md:
+         pocas empresas grandes = LinkedIn; muchas pymes = Paid Media. Por eso aquí solo va una nota honesta. -->
+    <div class="bridge soft reveal">
       <div>
-        <span class="k">¿Y después?</span>
-        <h4>Acelera con <span>Paid Media.</span></h4>
-        <p>Tu autoridad en LinkedIn construye las relaciones; la pauta en Meta lleva tu mensaje a más empresas. Formularios con preguntas que califican a quien llega y públicos similares a tus mejores clientes B2B, para que lleguen más prospectos calificados a tu agenda.</p>
+        <span class="k">¿También le vendes a pymes o a personas?</span>
+        <h4>Ahí <span>Paid Media</span> puede sumarte.</h4>
+        <p>Paid Media es solo anuncios en Facebook e Instagram. Si le vendes a muchas pymes o a personas, puede traerte un flujo constante de prospectos. Si le vendes a pocas empresas grandes, LinkedIn es tu canal: ahí está quien decide.</p>
       </div>
-      <a class="btn" href="#paidmedia">Conoce Paid Media ↓</a>
+      <a class="btn" href="#paidmedia">Ver Paid Media ↓</a>
     </div>
   </div>
 </section>
 
-<!-- ============ PAID MEDIA (10 dic 2026; fuente: Conocimiento/Programas/Paid-Media/Ficha oficial Paid Media.md). Texto simple y vendedor, horario de Sebastián Cortés (10 dic 2026, 10:01 p.m.) ============ -->
+<!-- ============ PAID MEDIA (fuente: Conocimiento/Programas/Paid-Media/Ficha oficial Paid Media.md). 11 dic 2026: misma estructura que Instagram & TikTok y LinkedIn ============ -->
 <section class="prog pm" id="paidmedia" aria-label="Paid Media y Aceleración Comercial">
   <div class="wrap">
     <div class="top">
       <div class="reveal">
-        <span class="kick"><span class="num">+</span>Paid Media · El acelerador</span>
-        <h2>Lo orgánico construye. <span class="acc">La pauta lo acelera.</span></h2>
-        <p class="intro">Aprende a poner anuncios en <b>Facebook e Instagram</b> que te traigan clientes, sabiendo desde antes cuánto puedes invertir y cuánto te va a dejar.</p>
-        <p class="intro">En 5 semanas en vivo armas tus anuncios y tus campañas sobre tu propio negocio, y el equipo de 30X las revisa <b>antes de que inviertas un solo dólar</b>.</p>
+        <span class="kick"><span class="num">3</span>Paid Media y Aceleración Comercial</span>
+        <h2>Los anuncios no son una apuesta. <span class="acc">Invierte sabiendo cuánto te van a dejar.</span></h2>
+        <p class="intro">Cinco semanas para aprender a poner anuncios en Facebook e Instagram que te traigan clientes, sabiendo desde antes cuánto puedes invertir y cuánto te va a dejar. Armas tus anuncios y tus campañas sobre tu propio negocio, y el equipo de 30X las revisa <b>antes de que inviertas un solo dólar</b>.</p>
         <div class="meta">
-          <span class="chip">Martes y jueves · 6:30 a 8:30 p.m. (hora Colombia)</span><span class="chip">Inicia 26 ene 2027</span><span class="chip">5 semanas en vivo</span><span class="chip">Facebook e Instagram</span>
+          <span class="chip">5 semanas</span><span class="chip">Inicia 26 ene 2027</span><span class="chip">Martes y jueves · 6:30 a 8:30 p.m. (hora Colombia)</span><span class="chip">10 sesiones en vivo</span>
         </div>
       </div>
       <div class="reveal">
@@ -656,110 +611,54 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </div>
     </div>
 
-    <div class="combo" aria-label="Orgánico construye, pauta acelera">
-      <div class="side-c reveal">
-        <span class="lbl">Tus redes · Instagram &amp; TikTok o LinkedIn</span>
-        <h4>Lo que ya construyes</h4>
-        <ul>
-          <li>Gente que te conoce y te tiene confianza.</li>
-          <li>Videos y publicaciones que ya probaron que conectan.</li>
-        </ul>
-      </div>
-      <div class="op" aria-hidden="true">+</div>
-      <div class="side-c acc-c reveal">
-        <span class="lbl">La pauta · Paid Media</span>
-        <h4>Lo que le suman los anuncios</h4>
-        <ul>
-          <li>Tus mejores contenidos frente a mucha más gente.</li>
-          <li>Más conversaciones en tu WhatsApp o en tu agenda, con números claros de cuánto invertir.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="combo-note reveal">¿Aún no tomas un programa de redes? Paid Media también funciona solo.</p>
-
     <div class="pains">
       <div class="sec-h reveal">
-        <h3>Los anuncios no deberían ser una apuesta.</h3>
-        <p>¿Cuál de estas frases es tuya? Casi nunca el problema está donde crees, y el programa te enseña a encontrarlo.</p>
+        <h3>¿Te pasa algo de esto?</h3>
+        <p>Si ya vendes y te identificas con al menos una, este programa es para ti.</p>
       </div>
-      <div class="pain-grid static six">
-        <div class="pain reveal"><h4>“Invierto en anuncios y no sé si me están dejando plata.”</h4><p class="mod">→ Lo resuelves con tus números</p></div>
-        <div class="pain reveal"><h4>“Mis anuncios llaman la atención, pero la gente no compra.”</h4><p class="mod">→ Lo resuelves con tu oferta</p></div>
-        <div class="pain reveal"><h4>“Me escriben, pero no cierran.”</h4><p class="mod">→ Lo resuelves con el camino hasta la venta</p></div>
-        <div class="pain reveal"><h4>“Me llega gente que no es mi cliente.”</h4><p class="mod">→ Lo resuelves atrayendo al cliente correcto</p></div>
-        <div class="pain reveal"><h4>“Cambio las campañas cada semana y nada mejora.”</h4><p class="mod">→ Lo resuelves sabiendo qué mirar</p></div>
-        <div class="pain reveal"><h4>“Subo el presupuesto y los resultados se caen.”</h4><p class="mod">→ Lo resuelves aprendiendo a crecer</p></div>
+      <div class="pain-grid static">
+        <div class="pain reveal"><h4>Anuncios a ciegas</h4><p>Inviertes en anuncios y no sabes cuánto te cuesta cada cliente ni si te están dejando plata.</p></div>
+        <div class="pain reveal"><h4>Te escriben, pero no compran</h4><p>Los anuncios llaman la atención, pero la oferta no convence o la conversación no termina en venta.</p></div>
+        <div class="pain reveal"><h4>Llega quien no es tu cliente</h4><p>Te escriben muchos curiosos que solo preguntan el precio, y pocos que de verdad pueden comprar.</p></div>
+        <div class="pain reveal"><h4>Cambias todo y nada mejora</h4><p>Tocas las campañas cada semana o subes el presupuesto, y los resultados se caen.</p></div>
       </div>
+      <p class="pain-yes reveal">Este programa es para ti. <a href="#pilares-pm">Mira lo que cambia ↓</a></p>
     </div>
 
     <div class="pillars" id="pilares-pm">
       <div class="sec-h reveal">
-        <h3>Semana a semana, de tus números a tus campañas funcionando.</h3>
-        <p>10 clases en vivo, incluidos 2 días de trabajo práctico con el equipo. Toca cada etapa.</p>
+        <h3>Primero tus números. Después tus campañas.</h3>
+        <p>Cinco etapas en orden, con 2 días de trabajo práctico con el equipo. Explóralas.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Recorrido de Paid Media">
+      <div class="tabs" role="tablist" aria-label="Etapas de Paid Media">
         <button class="tab" role="tab" aria-selected="true" aria-controls="pm-panel" data-t="pmnum"><span class="i">01</span>Tus números</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmoferta"><span class="i">02</span>Tu oferta</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmads"><span class="i">03</span>Tus anuncios + IA</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmads"><span class="i">03</span>Tus anuncios</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmmeta"><span class="i">04</span>Tus campañas</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="pm-panel" data-t="pmescala"><span class="i">05</span>Mejorar y crecer</button>
       </div>
       <div class="panel" id="pm-panel" role="tabpanel"></div>
     </div>
 
-    <div class="audit reveal">
-      <div>
-        <h3>Tus campañas, revisadas por expertos <span>antes de invertir un solo dólar.</span></h3>
-        <p class="why">Lo que más asusta de la pauta es perder plata en una campaña mal armada. Por eso, antes de lanzar, el equipo de 30X revisa tus campañas una por una, con el mismo criterio que usa en sus propias cuentas.</p>
-      </div>
-      <ol>
-        <li><span><b>Tus dudas, resueltas en vivo.</b>Te acompañamos en lo que te frene al armar tus campañas.</span></li>
-        <li><span><b>Revisión antes de lanzar.</b>Sales con luz verde del equipo.</span></li>
-      </ol>
-    </div>
-
     <div class="mentors" id="mentores-pm">
       <div class="sec-h reveal">
-        <h3>Aprende de quienes invierten en pauta todos los días.</h3>
-        <p>Toca cada uno para ver su prueba.</p>
+        <h3>Aprende con quienes invierten en anuncios todos los días.</h3>
+        <p>Dos que venden con anuncios para sus clientes y para 30X, y Andrés Bilbao con lo que aprendió escalando Rappi. Toca cada uno para ver su prueba.</p>
       </div>
       <div class="m-grid three" id="pm-mentors"></div>
     </div>
 
-    <div class="fit">
-      <div class="sec-h reveal">
-        <h3>Hecho para quien ya vende y quiere vender más.</h3>
-      </div>
-      <div class="fit-grid">
-        <div class="fit-col yes reveal">
-          <span class="lbl">Es para ti si</span>
-          <ul>
-            <li>Tienes un negocio que ya vende y quieres crecer con anuncios.</li>
-            <li>Diriges el marketing o las ventas de tu empresa.</li>
-            <li>Hoy le pagas a alguien por tu pauta y quieres entender qué está haciendo.</li>
-          </ul>
-        </div>
-        <div class="fit-col no reveal">
-          <span class="lbl">No es para ti si</span>
-          <ul>
-            <li>Buscas un truco mágico.</li>
-            <li>Todavía no tienes algo que se venda.</li>
-            <li>Quieres que te manejen las campañas: aquí aprendes a hacerlo tú.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
     <div class="take">
       <div class="list reveal">
-        <h3>No te llevas un curso. Te llevas tus campañas funcionando.</h3>
+        <h3>Lo que te llevas en 5 semanas</h3>
         <ul>
-          <li><span><b>Tus números:</b> cuánto puedes pagar por cada cliente y cuánto invertir al mes.</span></li>
-          <li><span><b>Tu oferta:</b> más difícil de rechazar, sin bajar el precio.</span></li>
-          <li><span><b>Tus anuncios:</b> listos para publicar.</span></li>
-          <li><span><b>Tus campañas:</b> armadas y revisadas por el equipo antes de invertir.</span></li>
-          <li><span><b>Bonos:</b> plantillas y calculadoras listas para usar, y clases privadas con Andrés Bilbao.</span></li>
-          <li>Grabaciones por un año en el Hub de 30X y certificado al terminar.</li>
+          <li>Tus números claros: cuánto puedes pagar por cada cliente y cuánto invertir al mes.</li>
+          <li>Una oferta más difícil de rechazar, sin bajar el precio, y el camino correcto desde el anuncio hasta la venta.</li>
+          <li>Tus anuncios listos para publicar, con ideas que no se acaban gracias a la IA.</li>
+          <li>Tus campañas en Facebook e Instagram, armadas paso a paso y revisadas por el equipo antes de invertir.</li>
+          <li>Una rutina para mejorar tus campañas y saber cuándo subir el presupuesto.</li>
+          <li>Bonos: plantillas y calculadoras listas para usar, y clases privadas con Andrés Bilbao.</li>
+          <li>Acceso por un año a las grabaciones en el Hub de 30X, y certificado oficial.</li>
         </ul>
       </div>
       <div class="price reveal">
@@ -769,17 +668,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <span class="amt"><small>USD</small><span id="pm-amt">2.000</span></span>
         <span class="pay" id="pm-pay">Precio de la generación fundadora, solo hasta el 14 de diciembre.</span>
         <div class="dl">
-          <div><span>Inicio</span><span>26 ene 2027 · 5 semanas</span></div>
-          <div><span>Horario</span><span>Martes y jueves, 6:30 a 8:30 p.m. (hora Colombia)</span></div>
-          <div><span>Clases</span><span>10 en vivo, online</span></div>
-          <div><span>Grabaciones</span><span>Acceso por 1 año</span></div>
+          <div><span>Fecha</span><span>Desde el 26 ene 2027 · 5 semanas</span></div>
+          <div><span>Sesiones</span><span>Martes y jueves, 6:30 a 8:30 p.m. (hora Colombia)</span></div>
+          <div><span>Modalidad</span><span>100% online, en vivo y grabado</span></div>
         </div>
         <a class="btn btn-neon wa" href="#" target="_blank" rel="noopener">Clic aquí para confirmar</a>
-        <a class="btn btn-ghost alt" href="https://30x.com/paidmedia" target="_blank" rel="noopener">Ver el programa en 30x.com/paidmedia</a>
       </div>
     </div>
 
     <p class="close-q reveal">Deja de adivinar con tus anuncios. <span>Sal con tus campañas revisadas y listas para vender,</span> de la mano de quienes invierten en pauta todos los días.</p>
+
+    <div class="bridge to-ig reveal">
+      <div>
+        <span class="k">¿Ya tienes contenido que conecta?</span>
+        <h4>Combínalo con <span>Instagram &amp; TikTok.</span></h4>
+        <p>Lo orgánico construye la atención; la pauta la acelera. Tus mejores videos se vuelven tus anuncios. Paid Media también funciona solo, y si tomas los dos, los horarios no se cruzan.</p>
+      </div>
+      <a class="btn" href="#instagram-tiktok">Conoce Instagram &amp; TikTok ↑</a>
+    </div>
   </div>
 </section>
 
@@ -791,15 +697,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="faq" aria-label="Preguntas frecuentes">
   <div class="wrap">
     <h2>Preguntas rápidas</h2>
-    <details><summary>¿Puedo tomar más de un programa?</summary><p>Sí. Los horarios no se cruzan: Instagram &amp; TikTok es lunes y miércoles de 12:00 m a 2:00 p.m., LinkedIn es martes y jueves de 12:00 m a 2:00 p.m. y Paid Media es martes y jueves de 6:30 a 8:30 p.m. (hora Colombia). En tu llamada definimos si te conviene uno o los dos, y en qué orden.</p></details>
-    <details><summary>¿Necesito tener seguidores o experiencia en redes?</summary><p>No. Funciona desde cualquier punto de partida, con o sin presencia en redes y con o sin equipo de ventas. Andrés Bilbao, cofundador de Rappi, pasó de no existir en redes a más de 1 millón de seguidores en Instagram y 150 mil en LinkedIn.</p></details>
-    <details><summary>¿Y si no puedo asistir a una sesión en vivo?</summary><p>Todas las sesiones quedan grabadas. Tienes acceso por un año a las grabaciones, los materiales y la comunidad en el Hub de 30X.</p></details>
-    <details><summary>¿Puedo combinar Paid Media con Instagram &amp; TikTok o con LinkedIn?</summary><p>Sí. Paid Media funciona solo o junto a tu programa de redes: lo orgánico construye la atención o las relaciones, y la pauta en Meta las acelera. En tu llamada vemos si te conviene combinarlos y en qué orden.</p></details>
-    <details><summary>¿Paid Media pide experiencia o un mínimo de inversión en anuncios?</summary><p>No hace falta experiencia: arrancas por tus números y llegas paso a paso a tus campañas en Facebook e Instagram. Tampoco hay un mínimo obligatorio: en el programa calculas cuánto invertir con tus propios números.</p></details>
-    <details><summary>¿Paid Media cubre Google o TikTok? ¿Me manejan las campañas?</summary><p>Es solo de Facebook e Instagram (Meta Ads). Aprendes a armar y manejar tus campañas, y el equipo las revisa antes de que inviertas. No las manejamos por ti.</p></details>
-    <details><summary>¿Y si arranco Paid Media y no me convence?</summary><p>Tu inversión no se pierde: una vez arrancado el programa, puedes usar ese mismo dinero en otro programa de 30X.</p></details>
-    <details><summary>¿Cuándo son las clases de Paid Media?</summary><p>Martes y jueves de 6:30 a 8:30 p.m. (hora Colombia), desde el 26 de enero de 2027, durante 5 semanas. Si te pierdes una, queda grabada.</p></details>
+
+    <h3 class="fg">Para los tres programas</h3>
+    <details><summary>¿Puedo tomar más de un programa?</summary><p>Sí. Los horarios no se cruzan: Instagram &amp; TikTok es lunes y miércoles de 12:00 m a 2:00 p.m., LinkedIn es martes y jueves de 12:00 m a 2:00 p.m. y Paid Media es martes y jueves de 6:30 a 8:30 p.m. (hora Colombia). La pareja más natural es Instagram &amp; TikTok con Paid Media: tu contenido orgánico alimenta tus anuncios. En tu llamada definimos cuál te conviene y en qué orden.</p></details>
+    <details><summary>¿Y si no puedo asistir a una sesión en vivo?</summary><p>Todas las sesiones quedan grabadas. Tienes acceso por un año a las grabaciones y los materiales en el Hub de 30X.</p></details>
     <details><summary>¿Es un curso de teoría?</summary><p>No. Cada sesión termina con un entregable construido sobre tu propio negocio. Si no lo puedes ejecutar la semana siguiente, no está en el programa.</p></details>
+
+    <h3 class="fg ig">Instagram &amp; TikTok for Business</h3>
+    <details><summary>¿Necesito tener seguidores o experiencia en redes?</summary><p>No. Funciona desde cualquier punto de partida. Andrés Bilbao, cofundador de Rappi, pasó de no existir en redes a más de 1 millón de seguidores en Instagram.</p></details>
+    <details><summary>¿Cuánto tiempo le tengo que dedicar?</summary><p>Más que tiempo, constancia. El programa mete el contenido en tu semana con un ritmo que sí puedes sostener, rumbo a tus primeros 100 videos, y te enseña a apoyarte en la IA y en tu equipo para no hacerlo todo tú.</p></details>
+    <details><summary>¿Tengo que pagar anuncios?</summary><p>No. Todo el programa es orgánico: construyes un activo propio que sigue vendiendo aunque no pagues pauta. Si después quieres multiplicar lo que construiste con anuncios, el siguiente paso es Paid Media.</p></details>
+
+    <h3 class="fg li">LinkedIn Sales 2.0</h3>
+    <details><summary>¿Necesito tener una red grande en LinkedIn?</summary><p>No. Daniela Luque Díaz empezó con 705 conexiones y hoy tiene más de 600.000 seguidores, y Andrés Bilbao pasó de no existir en redes a 150 mil seguidores en LinkedIn. El programa arranca por tu perfil y tu red, desde donde estés.</p></details>
+    <details><summary>¿Cuánto tiempo le tengo que dedicar?</summary><p>Una rutina de 30 minutos al día para comentar, conectar y conversar, y 2 o 3 publicaciones por semana. La prospección la hace la IA y tú solo revisas.</p></details>
+    <details><summary>¿Me pueden bloquear la cuenta por los mensajes automáticos?</summary><p>El programa te enseña a evitarlo: calientas tu cuenta antes de prospectar, envías con límites seguros y revisas los mensajes antes de que salgan.</p></details>
+
+    <h3 class="fg pm">Paid Media y Aceleración Comercial</h3>
+    <details><summary>¿Necesito experiencia o un mínimo para invertir en anuncios?</summary><p>No hace falta experiencia: arrancas por tus números y llegas paso a paso a tus campañas en Facebook e Instagram. Tampoco hay un mínimo obligatorio: en el programa calculas cuánto invertir con tus propios números.</p></details>
+    <details><summary>¿Cubre Google o TikTok? ¿Me manejan las campañas?</summary><p>Es solo de Facebook e Instagram. Aprendes a armar y manejar tus campañas, y el equipo las revisa antes de que inviertas. No las manejamos por ti.</p></details>
+    <details><summary>¿Y si arranco Paid Media y no me convence?</summary><p>Tu inversión no se pierde: una vez arrancado el programa, puedes usar ese mismo dinero en otro programa de 30X.</p></details>
   </div>
 </section>
 
@@ -844,9 +761,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     luque:{n:'Daniela Luque Díaz',r:'Autoridad y marca personal',t:'Especialista en marca personal en LinkedIn',ph:img('vFDxvoeSluvbAatC4vFOR2w14','jpg'),
       hl:'De 705 conexiones a más de 600.000 seguidores en 36 meses, con el mismo método que enseña.',
       more:'En 2025 Favikon la nombró la creadora con mayor impacto en LinkedIn en español. Más de 1.200 días consecutivos publicando y más de 200 ejecutivos transformados con su método.'},
-    cortes:{n:'Sebastián Cortés',r:'Sistema comercial y outbound',t:'Líder de estrategia Outbound B2B en 30X · ex Rappi',ph:img('YVtoxuZpFvxXvsWG33YU6oLUjb8','jpeg'),
-      hl:'Dirige el outbound de 30X: sus campañas en LinkedIn con IA logran 20% de tasa de respuesta.',
-      more:'En Rappi gestionó USD 15 millones por trimestre en growth y subió la conversión global de 7% a 9%. Más de 8 años construyendo crecimiento en tech, proptech, retail y startups.'},
+    cortes:{n:'Sebastián Cortés',r:'Sistema comercial y prospección',t:'Líder de estrategia Outbound B2B en 30X · ex Rappi',ph:img('YVtoxuZpFvxXvsWG33YU6oLUjb8','jpeg'),
+      hl:'Dirige la prospección de 30X: sus campañas en LinkedIn con IA logran 20% de tasa de respuesta.',
+      more:'En Rappi gestionó USD 15 millones por trimestre en crecimiento y subió la conversión global de 7% a 9%. Más de 8 años construyendo crecimiento en tech, proptech, retail y startups.'},
     /* Paid Media (ficha oficial, 10 dic 2026). Fotos del deck en /redes/paidmedia/; las páginas de asesor viven un nivel abajo. */
     navarro:{n:'Alberto Navarro',r:'Consultor y director de marketing',t:'Director de marketing de negocios de cursos de 7 cifras anuales',ph:PMIMG+'navarro.jpg',pos:'50% 30%',
       hl:'Más de USD 28 millones en ventas rastreables para sus clientes y más de 75.000 ventas en Hotmart.',
@@ -888,10 +805,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     autoridad:{res:'Que sepan quién eres antes de que les escribas.',why:'Dejas de ser un proveedor más y te vuelves la referencia de tu nicho frente a quien decide. Cuando llegue tu mensaje, ya sabrán quién lo manda.',
       li:['Tu cliente ideal con nombre, cargo y situación concreta.','Tu perfil reescrito como vitrina de venta, no como hoja de vida.','Tu catálogo de temas: unos que atraen público y otros que convierten en clientes.','Un sistema de contenido repetible con IA para no quedarte nunca en blanco.'],
       who:['luque'],proof:'<b>Daniela Luque Díaz</b> pasó de 705 conexiones a más de 600.000 seguidores con este método.'},
-    caza:{res:'Sal a buscar a quien te necesita, justo cuando te necesita.',why:'Una máquina de prospección con IA que encuentra a las empresas listas para comprar, les escribe uno a uno con tu voz y te llena la agenda de reuniones B2B, sin depender de referidos.',
+    caza:{res:'Sal a buscar a quien te necesita, justo cuando te necesita.',why:'Una máquina de prospección con IA que encuentra a las empresas listas para comprar, les escribe uno a uno con tu voz y te llena la agenda de reuniones con empresas, sin depender de referidos.',
       li:['Señales de compra: la empresa contrata, se expande, cambia de directivo o lanza algo.','Tu lista de cuentas con nombre y apellido de quien decide, armada en Sales Navigator.','Mensajes hiperpersonalizados con IA y envío automático con límites seguros.','Un tablero con contactados, respuestas, reuniones y cierres, para ajustar con datos y no por corazonada.'],
-      who:['cortes'],proof:'Las campañas de outbound que dirige <b>Sebastián Cortés</b> en 30X logran <b>20% de tasa de respuesta</b>.'},
-    /* Paid Media: sin mentor por módulo (la ficha no lo asigna); el lado muestra el módulo y con qué sales. */
+      who:['cortes'],proof:'Las campañas de prospección que dirige <b>Sebastián Cortés</b> en 30X logran <b>20% de tasa de respuesta</b>.'},
+    /* Paid Media: sin mentor por etapa (la ficha no lo asigna); el lado muestra la etapa y con qué sales. */
     pmnum:{res:'Sabes cuánto puedes invertir y cuánto te va a dejar.',why:'Antes de tocar un anuncio, los números. Si no sabes cuánto te deja un cliente, no sabes cuánto puedes pagar por conseguirlo.',
       li:['Cuánto te cuesta hoy conseguir un cliente y cuánto te deja.','Cuánto puedes pagar por cada cliente y cuánto invertir al mes.','Por qué hay empresas que pagan 3 veces más por un cliente y ganan más.','El equipo te ayuda a calcular tu presupuesto con tus números reales.'],
       mod:'Etapa 1 · Tus números',out:'Cuánto invertir y en qué punto empiezas a ganar, con tus datos.'},
